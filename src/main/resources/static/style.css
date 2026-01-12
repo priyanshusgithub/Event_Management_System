@@ -1,0 +1,443 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    color: #e0e0e0; /* light text for dark background */
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* Header — title centered, logout top right */
+.header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+.header h1 {
+    display: inline-block;
+    color: #ff6b9d; /* bright pink title */
+    font-size: 2.8em;
+    font-weight: 600;
+}
+
+#logoutBtn {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+#logoutBtn:hover {
+    background: #c0392b;
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Create Event Button */
+.create-button-container {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+#openCreateModalBtn {
+    background: #d63384;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
+}
+
+#openCreateModalBtn:hover {
+    background: #c2185b;
+    transform: translateY(-2px);
+}
+
+/* Search Bar */
+.search {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.search input {
+    padding: 16px 24px;
+    width: 500px;
+    max-width: 100%;
+    font-size: 18px;
+    border: 2px solid #555;
+    border-radius: 50px;
+    background: #3a3a3a;
+    color: white;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    outline: none;
+    transition: all 0.3s;
+}
+
+.search input::placeholder {
+    color: #aaa;
+}
+
+.search input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+}
+
+/* Events Grid */
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 35px;
+}
+
+/* Event Card */
+.event-card {
+    background: #2d2d2d;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #444;
+}
+
+.event-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.event-name {
+    font-size: 1.9em;
+    margin-bottom: 15px;
+    color: #ff6b9d;
+}
+
+.event-desc {
+    color: #cccccc;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.event-info {
+    color: #ff8cb4;
+    font-size: 1.05em;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.attendee-count {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #ff8a65;
+    margin-bottom: 30px;
+}
+
+/* Registration Form */
+.register-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.register-form input {
+    padding: 15px;
+    border: 1px solid #555;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #3a3a3a;
+    color: white;
+    width: 100%;
+}
+
+.register-form input::placeholder {
+    color: #aaa;
+}
+
+.register-btn {
+    background: linear-gradient(90deg, #ff6b6b, #ff8c8c);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.register-btn:hover {
+    background: linear-gradient(90deg, #ff5252, #ff6b6b);
+    transform: scale(1.05);
+}
+
+.registered {
+    color: #ff8a65;
+    font-weight: bold;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    font-size: 1.5em;
+    color: #ff6b9d;
+    margin: 80px 0;
+}
+
+/* Create Event Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #2d2d2d;
+    padding: 50px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 650px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+    position: relative;
+    color: #e0e0e0;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #ff6b9d;
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #ff6b9d;
+    font-size: 2.2em;
+}
+
+#createEventForm input,
+#createEventForm textarea {
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #555;
+    border-radius: 12px;
+    font-size: 17px;
+    background: #3a3a3a;
+    color: white;
+}
+
+#createEventForm input::placeholder,
+#createEventForm textarea::placeholder {
+    color: #aaa;
+}
+
+#createEventForm textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.create-event-btn {
+    width: 100%;
+    padding: 18px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.create-event-btn:hover {
+    background: #219a52;
+}
+
+.message {
+    text-align: center;
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        position: static;
+    }
+
+    #logoutBtn {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+        width: 100%;
+        max-width: 300px;
+        display: inline-block;
+    }
+
+    .register-form {
+        grid-template-columns: 1fr;
+    }
+
+    .register-btn {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .search input {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 2.3em;
+    }
+
+    .modal-content {
+        padding: 40px 30px;
+    }
+}
+/* Attendee List Modal */
+#attendeeModal .modal-content {
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+#attendeeModalTitle {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ff6b9d;
+    font-size: 2em;
+}
+
+#attendeeList {
+    margin-top: 20px;
+}
+
+.attendee-item {
+    background: #3a3a3a;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border-left: 5px solid #ff8a65;
+}
+
+.attendee-item strong {
+    color: #ff8a65;
+}
+
+.no-attendees {
+    text-align: center;
+    color: #aaa;
+    font-style: italic;
+    margin: 40px 0;
+}
+
+.clickable-count {
+    color: #ff8a65;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.clickable-count:hover {
+    color: #ff6b6b;
+}
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    transform: scale(1.1);
+}
+
+.event-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-btn {
+    background: #3498db;           /* blue for edit */
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+.edit-btn:hover {
+    background: #2980b9;
+    transform: scale(1.1);
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Event Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f0f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            max-width: 500px;
+            width: 90%;
+            background: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 50px;
+            color: #2c3e50;
+            font-size: 2.6em;
+            font-weight: 600;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 20px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 18px;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+            background: white;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #2980b9;
+        }
+
+        .error-msg {
+            color: red;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .hint {
+            margin-top: 40px;
+            color: #777;
+            font-size: 16px;
+        }
+
+        .hint strong {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Welcome Back</h2>
+        
+        <form class="login-form">
+            <input type="text" placeholder="Username" id="username" required>
+            <input type="password" placeholder="Password" id="password" required>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+        
+        <p class="error-msg" id="errorMsg"></p>
+        
+        <p class="hint">Hint: username = <strong>admin</strong>, password = <strong>password123</strong></p>
+    </div>
+
+    <script>
+        document.querySelector('.login-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page reload
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (username === 'admin' && password === 'password123') {
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'index.html';
+            } else {
+                errorMsg.textContent = 'Invalid username or password!';
+            }
+        });
+
+        // Clear error when typing
+        document.getElementById('username').addEventListener('input', () => {
+            document.getElementById('errorMsg').textContent = '';
+        });
+        document.getElementById('password').addEventListener('input', () => {
+            document.getElementById('errorMsg').textContent = '';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+        <h1>Event Management System</h1>
+        <button id="logoutBtn">Logout</button>
+        </div>
+
+        <div class="create-button-container">
+            <button id="openCreateModalBtn">+ Create New Event</button>
+        </div>
+
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Search by name or location..." onkeyup="filterEvents()">
+        </div>
+
+        <div class="events" id="eventsList">
+            <p class="loading">Loading events from database...</p>
+        </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModalBtn">&times;</span>
+            <h2>Create New Event</h2>
+            <form id="createEventForm">
+                <input type="text" placeholder="Event Name *" id="newName" required>
+                <textarea placeholder="Description (optional)" id="newDescription"></textarea>
+                <input type="datetime-local" id="newDateTime" required>
+                <input type="text" placeholder="Location *" id="newLocation" required>
+                <input type="number" placeholder="Max Capacity (optional)" id="newMaxCapacity" min="0">
+                <button type="submit" class="create-event-btn">Create Event</button>
+            </form>
+            <p id="createMsg" class="message"></p>
+        </div>
+    </div>
+
+    <!-- Attendee List Modal -->
+    <div id="attendeeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeAttendeeModalBtn">&times;</span>
+        <h2 id="attendeeModalTitle">Attendees</h2>
+        <div id="attendeeList">
+            <p>Loading attendees...</p>
+            </div>
+     </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
