@@ -31,7 +31,7 @@ public class EventController {
     public ResponseEntity<Event> createEvent(@Valid @RequestBody Event event) {
         Event savedEvent = eventRepository.save(event);
         return ResponseEntity.ok(savedEvent);
-    }  // ← Added missing }
+    }  
 
     // GET /api/events/{id} → get one event by ID
     @GetMapping("/{id}")
